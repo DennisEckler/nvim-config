@@ -9,29 +9,13 @@
 -- 'updatetime' and when going to insert mode.
 vim.cmd('packadd! nohlsearch')
 
--- Install third-party plugins via "vim.pack.add()".
-vim.pack.add({
-  -- Quickstart configs for LSP
-  'https://github.com/neovim/nvim-lspconfig',
-  -- Autocompletion
-  'https://github.com/nvim-mini/mini.completion',
-  -- Enhanced quickfix/loclist
-  'https://github.com/stevearc/quicker.nvim',
-  -- Git integration
-  'https://github.com/lewis6991/gitsigns.nvim',
-
-  'https://github.com/folke/which-key.nvim',
-  'https://github.com/nvim-mini/mini.icons',
-})
-
-require('mini.icons').setup {}
-require('which-key').setup {}
-require('mini.completion').setup {}
-require('quicker').setup {}
-require('gitsigns').setup {}
-
-
-
-
+require('plugin.mini')
+require('plugin.which-key')
 require('plugin.fzf-lua')
 require('plugin.colorscheme')
+require('plugin.gitsigns')
+require('plugin.mason')
+require('plugin.conform')
+require('plugin.treesitter')
+require('plugin.quicker')
+require('plugin.lint')
