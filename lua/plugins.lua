@@ -9,14 +9,23 @@
 -- 'updatetime' and when going to insert mode.
 vim.cmd('packadd! nohlsearch')
 
+local plugin_dir = vim.fs.joinpath(vim.fn.stdpath('config'), 'lua', 'plugin')
+
 require('plugin.init.which-key')
 
-local files = io.popen('ls ./plugin', 'r')
-if files ~= nil then
-  for file in files:lines() do
-    if file ~= 'init' then
-      local plugin = 'plugin.' .. string.sub(file, 0, (string.find(file, '%.') - 1))
-      if plugin ~= nil then require(plugin) end
-    end
+for name, type in vim.fs.dir(plugin_dir) do
+  if type == 'file' then
+    local plugin = 'plugin.' .. name:gsub('%.lua$', '')
+    require(plugin)
   end
 end
+--
+-- local files = io.popen('ls ./plugin', 'r')
+-- if files ~= nil then
+--   for file in files:lines() do
+--     if file ~= 'init' then
+--       local plugin = 'plugin.' .. string.sub(file, 0, (string.find(file, '%.') - 1))
+--       if plugin ~= nil then require(plugin) end
+--     end
+--   end
+-- end
