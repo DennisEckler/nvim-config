@@ -9,13 +9,14 @@
 -- 'updatetime' and when going to insert mode.
 vim.cmd('packadd! nohlsearch')
 
-require('plugin.mini')
-require('plugin.which-key')
-require('plugin.fzf-lua')
-require('plugin.colorscheme')
-require('plugin.gitsigns')
-require('plugin.mason')
-require('plugin.conform')
-require('plugin.treesitter')
-require('plugin.quicker')
-require('plugin.lint')
+require('plugin.init.which-key')
+
+local files = io.popen('ls ./plugin', 'r')
+if files ~= nil then
+  for file in files:lines() do
+    if file ~= 'init' then
+      local plugin = 'plugin.' .. string.sub(file, 0, (string.find(file, '%.') - 1))
+      if plugin ~= nil then require(plugin) end
+    end
+  end
+end

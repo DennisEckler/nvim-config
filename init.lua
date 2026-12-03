@@ -1,3 +1,7 @@
+-- :help lua-guide
+-- :help luaref
+-- :help user-manual
+--
 require('options')
 require('keymaps')
 require('commands')
