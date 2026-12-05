@@ -19,13 +19,3 @@ for name, type in vim.fs.dir(plugin_dir) do
     require(plugin)
   end
 end
---
--- local files = io.popen('ls ./plugin', 'r')
--- if files ~= nil then
---   for file in files:lines() do
---     if file ~= 'init' then
---       local plugin = 'plugin.' .. string.sub(file, 0, (string.find(file, '%.') - 1))
---       if plugin ~= nil then require(plugin) end
---     end
---   end
--- end

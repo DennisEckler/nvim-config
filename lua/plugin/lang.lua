@@ -46,3 +46,54 @@ vim.lsp.config('lua_ls', {
   },
 })
 vim.lsp.enable('lua_ls')
+
+-- ##########################################
+-- LINTER
+-- ##########################################
+
+vim.pack.add({ 'https://github.com/mfussenegger/nvim-lint' })
+
+require('lint').linters_by_ft = {
+  lua = { 'luacheck' },
+}
+
+vim.api.nvim_create_autocmd({ 'BufWritePost' }, {
+  callback = function() require('lint').try_lint() end,
+})
+
+vim.diagnostic.config({
+  virtual_text = {
+    spacing = 4,
+    prefix = '●',
+  },
+  signs = true,
+  underline = true,
+  update_in_insert = false,
+  severity_sort = true,
+})
+
+-- ##########################################
+-- FORMATTER
+-- ##########################################
+
+vim.pack.add({ 'https://github.com/stevearc/conform.nvim' })
+require('conform').setup({
+  formatters_by_ft = {
+    lua = { 'stylua' },
+  },
+  format_on_save = {
+    timeout_ms = 500,
+    lsp_format = 'fallback',
+  },
+})
+
+-- ##########################################
+-- TREESITTER
+-- ##########################################
+
+-- treesitter helps to highlight, edit, and navigate code
+vim.pack.add({ 'https://github.com/nvim-treesitter/nvim-treesitter' })
+require('nvim-treesitter').setup({
+  install_dir = vim.fn.stdpath('data') .. '/site',
+})
+require('nvim-treesitter').install({ 'lua' })
